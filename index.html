@@ -144,7 +144,7 @@ const APPS = [
 ];
 function fortschritt(key){
  try{ const s=JSON.parse(localStorage.getItem(key)); if(!s||!s.quiz) return null;
-  const werte=Object.values(s.quiz); return {bestanden:werte.filter(v=>v>=80).length, versucht:werte.length}; }catch(e){ return null; }
+  const werte=Object.values(s.quiz); if(!werte.length) return null; return {bestanden:werte.filter(v=>v>=80).length, versucht:werte.length}; }catch(e){ return null; }
 }
 document.getElementById("apps").innerHTML = APPS.map(a=>{
  if(!a.url) return `<div class="station zu"><div class="app"><div class="icon">${a.icon}</div><div><h3>${a.fach}</h3><p>${a.text}</p></div></div></div>`;
